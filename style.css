@@ -797,6 +797,23 @@ footer > p a {
   cursor: pointer;
 }
 
+/*animation des sections*/
+
+section:not(.hero-sec) {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+section.showSection {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+
 /*responsive pour tablete*/
 @media screen and (max-width: 870px) {
   .floating-3d-joy {

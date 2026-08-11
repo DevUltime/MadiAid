@@ -283,6 +283,28 @@
             lstBar.classList.toggle("lstBar")              
             }
         })
+
+        const sections = document.querySelectorAll('section');
+        const sectionsWhitOutFirst = Array.from(sections).splice(1, 9);
+        const revealSections = () => {
+            const windowHeight = window.innerHeight;
+
+            sectionsWhitOutFirst.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+
+                if (sectionTop < windowHeight * 0.85) {
+                    section.classList.add('showSection');
+                }
+                else{
+                    section.classList.remove("showSection")
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealSections);
+        window.addEventListener('resize', revealSections);
+        window.addEventListener('load', revealSections);
+
     </script>
 </body>
 
